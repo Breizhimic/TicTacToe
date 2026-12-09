@@ -177,7 +177,8 @@ const UI = (() => {
     if (byAI) SoundFX.clickAI();
     else      SoundFX.clickPlayer();
 
-    store.stats.totalMoves++;
+    // Stats perso : parties contre l'IA seulement (en PvP, deux joueurs se partagent l'écran)
+    if (Game.getPublicState().mode === "ai") store.stats.totalMoves++;
     saveStore();
   }
 
@@ -259,12 +260,12 @@ const UI = (() => {
     // Verrouille toutes les cases
     els.board.querySelectorAll(".cell:not(.filled)").forEach(c => c.classList.add("locked"));
 
-    // MàJ stats / scoreboard
-    store.stats.games++;
+    // MàJ stats / scoreboard (stats perso : parties contre l'IA seulement)
+    if (s.mode === "ai") store.stats.games++;
     let result;
     if (draw) {
       store.scoreboard.D++;
-      store.stats.draws++;
+      if (s.mode === "ai") store.stats.draws++;
       result = "D";
       SoundFX.draw();
     } else if (s.mode === "ai") {
@@ -288,7 +289,7 @@ const UI = (() => {
       // PvP
       if (winner === Game.PLAYERS.X) store.scoreboard.X++;
       else                            store.scoreboard.O++;
-      result = winner === Game.PLAYERS.X ? "W" : "L";
+      result = "W"; // un des deux joueurs a gagné : l'historique affiche lequel
       SoundFX.win();
       if (store.settings.confetti && store.settings.anims) Confetti.burst();
     }
@@ -321,7 +322,7 @@ const UI = (() => {
   }
 
   function checkAchievements({ result, winner, draw, s }) {
-    if (result === "W") {
+    if (result === "W" && s.mode === "ai") {
       if (store.stats.wins === 1) unlock("first_win");
       if (store.stats.streak >= 5) unlock("streak_5");
       if (store.stats.streak >= 10) unlock("streak_10");
@@ -496,7 +497,10 @@ const UI = (() => {
     const li = document.createElement("li");
     const tag = document.createElement("span");
     tag.className = `history-tag ${h.result}`;
-    tag.textContent = h.result === "W" ? "VIC" : h.result === "L" ? "DÉF" : "NUL";
+    tag.textContent = h.result === "D" ? "NUL"
+      : h.mode !== "ai" ? `${h.winner} GAGNE` // PvP : pas de victoire/défaite du joueur
+      : h.result === "W" ? "VIC" : "DÉF";
+    if (h.mode !== "ai" && h.result !== "D") tag.className = "history-tag W";
 
     const txt = document.createElement("span");
     const mode = h.mode === "ai" ? `vs IA (${labelDifficulty(h.diff)})` : "PvP";
@@ -614,6 +618,11 @@ const UI = (() => {
       b.addEventListener("click", () => {
         els.modeSeg.querySelectorAll(".seg-btn").forEach(x => x.classList.remove("active"));
         b.classList.add("active");
+        // Le score de la session appartient à un mode : JOUEUR 1 ne reprend pas les points du joueur contre l'IA
+        if (Game.getPublicState().mode !== b.dataset.mode) {
+          store.scoreboard = { X: 0, O: 0, D: 0 };
+          saveStore();
+        }
         Game.setMode(b.dataset.mode);
         const s = Game.getPublicState();
         els.diffCard.style.display = b.dataset.mode === "ai" ? "" : "none";
