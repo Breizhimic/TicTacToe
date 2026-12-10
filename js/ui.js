@@ -63,7 +63,7 @@ const UI = (() => {
     { id: "first_win",    icon: "🎉", title: "Première victoire",         desc: "Gagnez votre première partie." },
     { id: "streak_5",     icon: "🔥", title: "5 d'affilée",                desc: "Enchaînez 5 victoires consécutives." },
     { id: "streak_10",    icon: "⚡", title: "10 d'affilée",               desc: "Enchaînez 10 victoires consécutives." },
-    { id: "beat_hard",    icon: "🧠", title: "Battre l'IA difficile",      desc: "Gagnez face à l'IA en difficulté Difficile." },
+    { id: "beat_hard",    icon: "🧠", title: "Battre l'IA difficile",      desc: "Gagnez face à l'IA en mode Difficile." },
     { id: "play_100",     icon: "💯", title: "Vétéran",                    desc: "Jouez 100 parties." },
     { id: "draw_master",  icon: "🤝", title: "Maître du nul",              desc: "Faites 10 matchs nuls." },
     { id: "size_4",       icon: "📐", title: "Architecte",                 desc: "Gagnez sur une grille 4×4." },
@@ -85,10 +85,10 @@ const UI = (() => {
   const TIPS = [
     "Le centre est la case la plus puissante du Morpion 3×3.",
     "En 3×3 contre une IA parfaite, le mieux qu'on puisse espérer est un match nul.",
-    "Joue d'abord les coins pour créer plusieurs menaces simultanées.",
-    "Une 'fourchette' = deux menaces de victoire en même temps. Surveille-les.",
+    "Jouez d'abord les coins pour créer plusieurs menaces simultanées.",
+    "Une 'fourchette' = deux menaces de victoire en même temps. Surveillez-les.",
     "Bloque toujours le coup gagnant adverse avant de penser à ton attaque.",
-    "Sur une grille 5×5, garde le centre pour rayonner dans toutes les directions.",
+    "Sur une grille 5×5, gardez le centre pour rayonner dans toutes les directions.",
     "Le Minimax explore tous les coups possibles : impossible de le piéger en 3×3 !",
     "En mode Joueur vs Joueur, attaque les diagonales : elles sont moins surveillées.",
     "Plus la grille est grande, plus le centre devient stratégique."
@@ -389,7 +389,7 @@ const UI = (() => {
     } else {
       emoji = "🏆";
       title = `${winner} gagne !`;
-      sub = `Belle partie. À toi la revanche ?`;
+      sub = `Belle partie. À vous la revanche ?`;
     }
     els.endEmoji.textContent = emoji;
     els.endTitle.textContent = title;
@@ -770,7 +770,7 @@ const UI = (() => {
   }
 
   function resetAll() {
-    if (!confirm("Réinitialiser toutes les statistiques et le scoreboard ?")) return;
+    if (!confirm("Réinitialiser toutes les statistiques et le tableau des scores ?")) return;
     const fresh = defaultStorage();
     // On garde les settings courants
     fresh.settings = store.settings;
@@ -778,7 +778,7 @@ const UI = (() => {
     store = fresh;
     saveStore();
     refreshAll();
-    showToast("✅ Réinitialisé", "Stats & succès remis à zéro.");
+    showToast("✅ Réinitialisé", "Statistiques et succès remis à zéro.");
   }
 
   // ============ INIT ============

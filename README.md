@@ -5,7 +5,7 @@ Un jeu de Morpion moderne, immersif et 100 % responsive, en HTML / CSS / JavaScr
 
 ## 🎮 Comment jouer ?
 
-Ouvre `index.html` dans n'importe quel navigateur moderne. C'est tout. Aucune installation, aucun serveur requis.
+Ouvrez `index.html` dans n'importe quel navigateur moderne, ou [jouez en ligne](https://breizhimic.github.io/TicTacToe/). C'est tout. Aucune installation, aucun serveur requis.
 
 
 ### Règles
@@ -15,7 +15,7 @@ Ouvre `index.html` dans n'importe quel navigateur moderne. C'est tout. Aucune in
 
 ---
 
-## ✨ Features
+## ✨ Fonctionnalités
 
 ### Gameplay
 - 🎯 Mode **Joueur vs IA** avec 3 niveaux : Facile, Moyen, Difficile (Minimax imbattable en 3×3)
@@ -34,7 +34,7 @@ Ouvre `index.html` dans n'importe quel navigateur moderne. C'est tout. Aucune in
 - 📳 **Vibration** sur mobile
 
 ### Persistance & progression
-- 💾 Tout sauvegardé en `localStorage` : stats, score, succès, settings, historique
+- 💾 Tout sauvegardé en `localStorage` : statistiques, score, succès, réglages, historique
 - 📊 Statistiques détaillées : parties / victoires / défaites / nuls / taux / coups moyens
 - 🔥 Compteur de **série gagnante** + meilleur record
 - 🕘 **Historique** des 30 dernières parties
@@ -43,9 +43,9 @@ Ouvre `index.html` dans n'importe quel navigateur moderne. C'est tout. Aucune in
 
 ### UX
 - 📱 **100 % responsive** (desktop / tablette / mobile)
-- ⌨️ **Raccourcis clavier** : `N` = nouvelle partie, `U` = annuler, `M` = mute, `Échap` = fermer modale
-- 🔇 Toggle son global + volume réglable
-- 🚫 Toggle animations / confettis / vibrations dans les options
+- ⌨️ **Raccourcis clavier** : `N` = nouvelle partie, `U` = annuler, `M` = couper le son, `Échap` = fermer modale
+- 🔇 Son activable et volume réglable
+- 🚫 Animations, confettis et vibrations désactivables dans les options
 - 👤 Nom du joueur personnalisable
 
 ---
@@ -62,16 +62,16 @@ Joue **aléatoirement** dans une case libre. Stratégie nulle, idéale pour déb
   2. Bloque le joueur si nécessaire
   3. Sinon préfère le centre, puis un coin
 
-### Difficile (Minimax + alpha-beta pruning)
-Implémente **l'algorithme Minimax** avec élagage alpha-beta. Sur une grille 3×3, l'IA explore toutes les positions terminales possibles et choisit le coup qui maximise ses chances. En conséquence, elle est **mathématiquement imbattable** — au mieux on peut espérer un match nul.
+### Difficile (Minimax et élagage alpha-bêta)
+Implémente **l'algorithme Minimax** avec élagage alpha-bêta. Sur une grille 3×3, l'IA explore toutes les positions terminales possibles et choisit le coup qui maximise ses chances. En conséquence, elle est **mathématiquement imbattable** — au mieux on peut espérer un match nul.
 
 Pour les grilles 4×4 et 5×5 (où l'arbre de recherche explose), Minimax est limité en profondeur (5 et 3 respectivement) et complété par une heuristique qui pondère les menaces ouvertes par `10^n` selon le nombre de pions alignés.
 
 Optimisations :
 - Court-circuit pour les coups gagnants/bloquants immédiats
-- Tri des coups (centre > coins > reste) pour maximiser l'élagage alpha-beta
+- Tri des coups (centre > coins > reste) pour maximiser l'élagage alpha-bêta
 - Cache des "lignes possibles" par taille de grille
-- Premier coup hardcodé sur le centre en 3×3
+- Premier coup fixé au centre en 3×3
 
 Résultat : l'IA répond en **moins de 50 ms** même en 5×5.
 
@@ -106,7 +106,7 @@ Chaque module est une **IIFE** qui expose une API publique. Aucune variable glob
 - **JavaScript Vanilla** — aucune dépendance, aucun bundler
 - **Web Audio API** — sons synthétisés à la volée
 - **LocalStorage** — persistance
-- **Vibration API** — feedback haptique
+- **Vibration API** — retour haptique
 - **Canvas 2D** — confettis
 
 ---
@@ -135,7 +135,7 @@ Chaque module est une **IIFE** qui expose une API publique. Aucune variable glob
 | 📐 | Architecte | Gagner sur une grille 4×4 |
 | 🏛️ | Grand stratège | Gagner sur une grille 5×5 |
 | 🎨 | Collectionneur | Essayer les 6 skins |
-| 💎 | Sans faute | Gagner en 3 coups (3×3, hors hard) |
+| 💎 | Sans faute | Gagner en 3 coups (3×3, hors IA difficile) |
 
 ---
 
@@ -145,9 +145,5 @@ Chaque module est une **IIFE** qui expose une API publique. Aucune variable glob
 - [ ] Mode "Entraînement" où l'IA suggère le meilleur coup
 - [ ] Partage de victoire (image générée + lien)
 - [ ] Option couleur personnalisée pour X/O
-- [ ] Mode tournoi (best of 3 / 5)
+- [ ] Mode tournoi (au meilleur des 3 ou 5 manches)
 - [ ] Plus de skins (papier, craie, espace…)
-=======
-# TicTacToe
-https://breizhimic.github.io/TicTacToe/
->>>>>>> 985401f42f44f4f772f9f0ae7b89d94bf3ebea5e
